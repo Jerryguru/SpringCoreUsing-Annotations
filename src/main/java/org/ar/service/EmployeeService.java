@@ -9,17 +9,23 @@ import java.util.List;
 
 @Service
 public class EmployeeService {
+
     @Value("${employee.id}")
-private int empId1;
-@Value("${employee.name}")
-    private String empName1;
-@Value("${employee.salary}")
-private  double empSalary1;
+    private int empId;
 
-public List<Employee> createEmployee(){
-    List<Employee> emploees = new ArrayList<>();
-    emploees.add(new Employee(empId1,empName1,empSalary1));
-    return emploees;
+    @Value("${employee.name}")
+    private String empName;
 
-}
+    @Value("${employee.salary}")
+    private double empSalary;
+
+    public List<Employee> createEmployee() {
+
+        List<Employee> employees = new ArrayList<>();
+
+        employees.add(new Employee(empId, empName, empSalary));
+
+        return employees;
+    }
+
 }

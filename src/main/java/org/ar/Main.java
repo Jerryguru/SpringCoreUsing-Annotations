@@ -8,17 +8,21 @@ import org.springframework.context.annotation.AnnotationConfigApplicationContext
 
 import java.util.List;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
+
     public static void main(String[] args) {
-        ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
-       EmployeeService service =  context.getBean(EmployeeService.class);
-        List<Employee> employee = service.createEmployee();
 
-        for (Employee employee1:employee){
-            System.out.println(employee1);
+        ApplicationContext context =
+                new AnnotationConfigApplicationContext(AppConfig.class);
+
+        EmployeeService service =
+                context.getBean(EmployeeService.class);
+
+        List<Employee> employees = service.createEmployee();
+
+        for (Employee employee : employees) {
+            employee.getEmployeeDetails();
+            System.out.println("--------------------");
         }
-
     }
 }

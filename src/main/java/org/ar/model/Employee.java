@@ -1,18 +1,19 @@
 package org.ar.model;
 
 public class Employee {
-    private  int empid;
+
+    private int empid;
     private String empname;
     private double salary;
+
+    public Employee() {
+
+    }
 
     public Employee(int empid, String empname, double salary) {
         this.empid = empid;
         this.empname = empname;
         this.salary = salary;
-    }
-
-    public  Employee(){
-
     }
 
     public int getEmpid() {
@@ -38,10 +39,12 @@ public class Employee {
     public void setSalary(double salary) {
         this.salary = salary;
     }
-    //Providing the Method For Desplaing The Method
-    public  void getemployeeDetails(){
-        System.out.println("EmployeeId: "+empid);
-        System.out.println("EmployeeName: "+empname);
-        System.out.println("EmployeeSalary: "+salary);
+
+    public void getEmployeeDetails() {
+
+        System.out.println("Employee Id : " + empid);
+        System.out.println("Employee Name : " + empname);
+        System.out.println("Employee Salary : " + salary);
+
     }
 }
